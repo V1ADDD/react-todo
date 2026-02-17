@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Button, TextField, List, ListItem, ListItemText, Checkbox} from '@mui/material';
 
 interface TodoItem {
     id: string;
@@ -41,27 +42,36 @@ const TodoApp = () => {
     return (
         <div>
             <h1>Todo App</h1>
-            <input
-                type="text"
-                value={newTodo}
-                onChange={(e) => setNewTodo(e.target.value)}
-            />
-            <button onClick={addTodo}>Add Todo</button>
-            <ul>
+            <div style={{ display: 'flex', gap: '10px' }}>
+                <TextField
+                    label="New Todo"
+                    variant='outlined'
+                    type="text"
+                    value={newTodo}
+                    onChange={(e) => setNewTodo(e.target.value)}
+                    fullWidth
+                />
+                <Button variant="contained" color="primary" onClick={addTodo}>
+                    Add
+                </Button>
+            </div>
+            <List>
                 {todos.map((todo) => (
-                    <li key={todo.id}>
-                    <input
-                        type="checkbox"
+                    <ListItem key={todo.id} secondaryAction={
+                        <Button onClick={() => removeTodo(todo.id)} color='secondary' size='small'>
+                            Remove
+                        </Button>
+                    }>
+                    <Checkbox
                         checked={todo.completed}
                         onChange={() => toggleComplete(todo.id)}
                     />
-                    <span style={{ textDecoration: todo.completed ? 'line-through' : 'none' }}>
+                    <ListItemText style={{ textDecoration: todo.completed ? 'line-through' : 'none' }}>
                         {todo.text}
-                    </span>
-                    <button onClick={() => removeTodo(todo.id)}>Remove</button>
-                    </li>
+                    </ListItemText>
+                    </ListItem>
                 ))}
-            </ul>
+            </List>
         </div>
     );
 };
