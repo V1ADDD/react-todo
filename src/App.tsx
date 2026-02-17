@@ -1,10 +1,9 @@
-import { useState } from 'react';
-import { Box, Button, Container, TextField, Typography } from '@mui/material';
+import { Container, Typography } from '@mui/material';
 import TodoList from './components/ToDoList';
 import { useTodoList } from './components/useTodoList';
+import Form from './components/Form';
 
 function App() {
-    const [newTodo, setNewTodo] = useState('');
     const { 
         todoItemList, 
         addTodo,
@@ -18,23 +17,12 @@ function App() {
             <Typography variant='h4' align='center' gutterBottom>
                 Todo App with React
             </Typography>
-
-            <Box display='flex' gap={2} mb={3}>
-                <TextField
-                    label='New Todo'
-                    variant='outlined'
-                    value={newTodo}
-                    onChange={(e) => setNewTodo(e.target.value)}
-                    fullWidth
-                />
-                <Button
-                    variant='contained'
-                    color='primary'
-                    onClick={()=>addTodo(newTodo)}
-                >
-                    Add
-                </Button>
-            </Box>
+            <Form
+                label='New Todo'
+                onClick={(newTodoItem: string) => addTodo(newTodoItem)}
+                variant='outlined'
+                buttonText='Add'
+            />
 
             <TodoList
                 todoItemList={todoItemList}

@@ -1,6 +1,6 @@
 import { Button, List, ListItem, ListItemText, Checkbox, Container, Box, TextField} from '@mui/material';
 import type { TodoItem } from './ToDoItem';
-import { useState } from 'react';
+import Form from './Form';
 
 interface TodoListProps {
     todoItemList: TodoItem[];
@@ -11,7 +11,6 @@ interface TodoListProps {
 }
 
 const TodoList: React.FC<TodoListProps> = ({ todoItemList, onRemove, onToggleEditMode, onEdit, onToggle }) => {
-    const [newTodo, setNewTodo] = useState('');
     return (
         <List>
             {todoItemList.map((todo) => (
@@ -20,7 +19,6 @@ const TodoList: React.FC<TodoListProps> = ({ todoItemList, onRemove, onToggleEdi
                         <Container maxWidth='xs'>
                             <Button onClick={() => {
                                 onToggleEditMode(todo.id);
-                                setNewTodo('');
                             }} color='secondary' size='small'>
                                 Edit
                             </Button>
@@ -37,24 +35,15 @@ const TodoList: React.FC<TodoListProps> = ({ todoItemList, onRemove, onToggleEdi
                             {todo.text}
                         </ListItemText>
                     </ListItem>
-                    <Box gap={2} mb={3} sx={{ display: todo.editMode ? 'flex' : 'none'}}>
-                        <TextField
+                    <Box sx={{ display: todo.editMode ? 'block' : 'none'}}>
+                        <Form
                             label='New Text'
-                            variant='standard'
-                            value={newTodo}
-                            onChange={(e) => setNewTodo(e.target.value)}
-                            fullWidth
-                        />
-                        <Button
-                            variant='contained'
-                            color='primary'
-                            onClick={()=>{
-                                onEdit(todo.id, newTodo)
-                                setNewTodo('');
+                            onClick={(newTodoItem: string)=>{
+                                onEdit(todo.id, newTodoItem)
                             }}
-                        >
-                            Edit
-                        </Button>
+                            variant='standard'
+                            buttonText='Edit'
+                        />
                     </Box>
                 </Container>
             ))}
