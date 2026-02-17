@@ -1,79 +1,33 @@
 import { useState } from 'react';
 import { Button, TextField, List, ListItem, ListItemText, Checkbox} from '@mui/material';
+import type { TodoItem } from './ToDoItem';
 
-interface TodoItem {
-    id: string;
-    text: string;
-    completed: boolean;
+interface TodoListProps {
+    todoItemList: TodoItem[];
+    onRemove: (id: string) => void;
+    onToggle: (id: string) => void;
 }
 
-const TodoApp = () => {
-    const [todos, setTodos] = useState<TodoItem[]>([]);
-    const [newTodo, setNewTodo] = useState('');
-
-    const addTodo = () => {
-        if (newTodo !== '') {
-            const newId = crypto.randomUUID();
-            const newTodoItem: TodoItem = {
-                id: newId,
-                text: newTodo,
-                completed: false,
-            };
-            setTodos([...todos, newTodoItem]);
-            setNewTodo('');
-        }
-    };
-
-    const removeTodo = (id: string) => {
-        const updatedTodos = todos.filter((todo) => todo.id !== id);
-        setTodos(updatedTodos);
-    };
-
-    const toggleComplete = (id: string) => {
-        const updatedTodos = todos.map((todo) => {
-            if (todo.id === id) {
-                return { ...todo, completed: !todo.completed };
-            }
-            return todo;
-        });
-        setTodos(updatedTodos);
-    };
-
+const TodoList: React.FC<TodoListProps> = ({ todoItemList, onRemove, onToggle }) => {
     return (
-        <div>
-            <h1>Todo App</h1>
-            <div style={{ display: 'flex', gap: '10px' }}>
-                <TextField
-                    label="New Todo"
-                    variant='outlined'
-                    type="text"
-                    value={newTodo}
-                    onChange={(e) => setNewTodo(e.target.value)}
-                    fullWidth
+        <List>
+            {todoItemList.map((todo) => (
+                <ListItem key={todo.id} secondaryAction={
+                    <Button onClick={() => onRemove(todo.id)} color='secondary' size='small'>
+                        Remove
+                    </Button>
+                }>
+                <Checkbox
+                    checked={todo.completed}
+                    onChange={() => onToggle(todo.id)}
                 />
-                <Button variant="contained" color="primary" onClick={addTodo}>
-                    Add
-                </Button>
-            </div>
-            <List>
-                {todos.map((todo) => (
-                    <ListItem key={todo.id} secondaryAction={
-                        <Button onClick={() => removeTodo(todo.id)} color='secondary' size='small'>
-                            Remove
-                        </Button>
-                    }>
-                    <Checkbox
-                        checked={todo.completed}
-                        onChange={() => toggleComplete(todo.id)}
-                    />
-                    <ListItemText style={{ textDecoration: todo.completed ? 'line-through' : 'none' }}>
-                        {todo.text}
-                    </ListItemText>
-                    </ListItem>
-                ))}
-            </List>
-        </div>
-    );
+                <ListItemText style={{ textDecoration: todo.completed ? 'line-through' : 'none' }}>
+                    {todo.text}
+                </ListItemText>
+                </ListItem>
+            ))}
+        </List>
+    )
 };
 
-export default TodoApp;
+export default TodoList;
