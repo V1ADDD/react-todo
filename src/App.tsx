@@ -3,39 +3,16 @@ import TodoApp from './components/ToDoList';
 import type { TodoItem } from './components/ToDoItem';
 import { Box, Button, Container, TextField, Typography } from '@mui/material';
 import TodoList from './components/ToDoList';
+import { useTodoList } from './components/useTodoList';
 
 function App() {
-    const [todoItemList, setTodoItemList] = useState<TodoItem[]>([]);
     const [newTodo, setNewTodo] = useState('');
-
-    const addTodo = () => {
-        if (!newTodo.trim()) return;
-
-        const newTodoItem: TodoItem = {
-            id: crypto.randomUUID(),
-            text: newTodo,
-            completed: false
-        };
-        setTodoItemList((prevTodos) => [...prevTodos, newTodoItem]);
-        setNewTodo('');
-    }
-
-    const removeTodo = (id: string) => {
-        setTodoItemList((prevTodos) => prevTodos.filter((todo) => todo.id !== id));
-    };
-
-    const toggleComplete = (id: string) => {
-        setTodoItemList((prevTodos) =>
-            prevTodos.map((todo) => {
-                if (todo.id === id)
-                    return {
-                        ...todo,
-                        completed: !todo.completed
-                    }
-                return todo;
-            })
-        )
-    }
+    const { 
+        todoItemList, 
+        addTodo,
+        removeTodo,
+        toggleComplete
+    } = useTodoList();
     return (
         <Container maxWidth='sm'>
             <Typography variant='h4' align='center' gutterBottom>
@@ -53,7 +30,7 @@ function App() {
                 <Button
                     variant='contained'
                     color='primary'
-                    onClick={addTodo}
+                    onClick={()=>addTodo(newTodo)}
                 >
                     Add
                 </Button>
