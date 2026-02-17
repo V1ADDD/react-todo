@@ -1,6 +1,4 @@
 import { useState } from 'react';
-import TodoApp from './components/ToDoList';
-import type { TodoItem } from './components/ToDoItem';
 import { Box, Button, Container, TextField, Typography } from '@mui/material';
 import TodoList from './components/ToDoList';
 import { useTodoList } from './components/useTodoList';
@@ -10,6 +8,8 @@ function App() {
     const { 
         todoItemList, 
         addTodo,
+        editTodo,
+        toggleEditMode,
         removeTodo,
         toggleComplete
     } = useTodoList();
@@ -39,6 +39,8 @@ function App() {
             <TodoList
                 todoItemList={todoItemList}
                 onRemove={removeTodo}
+                onToggleEditMode={toggleEditMode}
+                onEdit={editTodo}
                 onToggle={toggleComplete}
             />
         </Container>
