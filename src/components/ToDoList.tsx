@@ -18,7 +18,10 @@ const TodoList: React.FC<TodoListProps> = ({ todoItemList, onRemove, onToggleEdi
                 <Container maxWidth='md'>
                     <ListItem key={todo.id} secondaryAction={
                         <Container maxWidth='xs'>
-                            <Button onClick={() => onToggleEditMode(todo.id)} color='secondary' size='small'>
+                            <Button onClick={() => {
+                                onToggleEditMode(todo.id);
+                                setNewTodo('');
+                            }} color='secondary' size='small'>
                                 Edit
                             </Button>
                             <Button onClick={() => onRemove(todo.id)} color='error' size='small'>
@@ -45,7 +48,10 @@ const TodoList: React.FC<TodoListProps> = ({ todoItemList, onRemove, onToggleEdi
                         <Button
                             variant='contained'
                             color='primary'
-                            onClick={()=>onEdit(todo.id, newTodo)}
+                            onClick={()=>{
+                                onEdit(todo.id, newTodo)
+                                setNewTodo('');
+                            }}
                         >
                             Edit
                         </Button>
